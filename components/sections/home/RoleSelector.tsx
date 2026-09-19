@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Users2, Backpack, ClipboardList, GraduationCap, Info, ShieldCheck, ArrowRight, LucideIcon } from "lucide-react";
+import { Users2, Backpack, GraduationCap, Info, ShieldCheck, ArrowRight, CircleDot, LucideIcon } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ROLES } from "@/lib/nav";
 
-const ICONS: Record<string, LucideIcon> = { Users2, Backpack, ClipboardList, GraduationCap, Info, ShieldCheck };
+const ICONS: Record<string, LucideIcon> = { Users2, Backpack, GraduationCap, Info, ShieldCheck };
 
 // Purpose: this is the "reception desk" question — "What can I help you
 // with?" — placed first so a visitor is routed to their task in one click
@@ -19,7 +19,9 @@ export function RoleSelector() {
           <p className="text-sm font-semibold text-navy-900">I am a...</p>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {ROLES.map((role, i) => {
-              const Icon = ICONS[role.icon];
+              // Fallback icon if `role.icon` in lib/nav.ts doesn't match a
+              // key above — keeps a data typo from crashing the whole page.
+              const Icon = ICONS[role.icon] ?? CircleDot;
               return (
                 <motion.div
                   key={role.label}

@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  FileEdit, Wallet, BarChart3, CalendarDays, NotebookPen, FileText,
-  Download, Clock, Megaphone, Images, MapPin, Phone, LucideIcon,
+  Wallet, BarChart3, CalendarDays, NotebookPen, FileText,
+  Download, Clock, Megaphone, Images, MapPin, Phone, CircleDot, LucideIcon,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { QUICK_ACCESS } from "@/lib/nav";
 
 const ICONS: Record<string, LucideIcon> = {
-  FileEdit, Wallet, BarChart3, CalendarDays, NotebookPen, FileText,
+  Wallet, BarChart3, CalendarDays, NotebookPen, FileText,
   Download, Clock, Megaphone, Images, MapPin, Phone,
 };
 
@@ -29,7 +29,9 @@ export function QuickAccess() {
 
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
           {QUICK_ACCESS.map((item, i) => {
-            const Icon = ICONS[item.icon];
+            // Fallback icon if `item.icon` in lib/nav.ts doesn't match a
+            // key above — keeps a data typo from crashing the whole page.
+            const Icon = ICONS[item.icon] ?? CircleDot;
             return (
               <motion.div
                 key={item.label}

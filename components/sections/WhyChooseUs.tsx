@@ -8,6 +8,8 @@ import {
   ShieldCheck,
   BookOpen,
   Trophy,
+  Star,
+  CircleDot,
   LucideIcon,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -21,6 +23,7 @@ const ICONS: Record<string, LucideIcon> = {
   ShieldCheck,
   BookOpen,
   Trophy,
+  Star,
 };
 
 export function WhyChooseUs() {
@@ -35,7 +38,9 @@ export function WhyChooseUs() {
 
         <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {VALUE_PILLARS.map((pillar, i) => {
-            const Icon = ICONS[pillar.icon];
+            // Fallback icon if `pillar.icon` in lib/data.ts doesn't match a
+            // key above — keeps a data typo from crashing the whole page.
+            const Icon = ICONS[pillar.icon] ?? CircleDot;
             return (
               <motion.div
                 key={pillar.title}

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BookOpen, Trophy, Users, Star, Lightbulb, Medal, LucideIcon } from "lucide-react";
+import { BookOpen, Trophy, Users, Star, Lightbulb, Medal, CircleDot, LucideIcon } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SCHOOL_LIFE } from "@/lib/data";
@@ -22,7 +22,9 @@ export function SchoolLife() {
 
         <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {SCHOOL_LIFE.map((item, i) => {
-            const Icon = ICONS[item.icon];
+            // Fallback icon if `item.icon` in lib/data.ts doesn't match a
+            // key above — keeps a data typo from crashing the whole page.
+            const Icon = ICONS[item.icon] ?? CircleDot;
             return (
               <motion.div
                 key={item.title}

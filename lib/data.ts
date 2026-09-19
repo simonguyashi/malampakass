@@ -15,6 +15,8 @@
 // honest [PLACEHOLDER] is better than a confident guess.
 // ============================================================================
 
+import type { IconName } from "@/types";
+
 export const SCHOOL = {
   name: "Malampaka Secondary School",
   shortName: "MLPSS",
@@ -151,7 +153,7 @@ export const STATS = [
 // ----------------------------------------------------------------------------
 // Why Choose Malampaka — value pillars, grounded in verified facts only
 // ----------------------------------------------------------------------------
-export const VALUE_PILLARS = [
+export const VALUE_PILLARS: { icon: IconName; title: string; description: string }[] = [
   {
     icon: "ShieldCheck",
     title: "Government-Registered School",
@@ -362,7 +364,7 @@ export const GALLERY: GalleryImage[] = [
 // ----------------------------------------------------------------------------
 // School life pillars
 // ----------------------------------------------------------------------------
-export const SCHOOL_LIFE = [
+export const SCHOOL_LIFE: { icon: IconName; title: string; description: string }[] = [
   { icon: "BookOpen", title: "Academics", description: "Teaching across O-Level and A-Level, Form I to Form VI." },
   { icon: "Trophy", title: "Sports", description: "[PLACEHOLDER] Athletics and team sports as part of school life." },
   { icon: "Users", title: "Clubs & Societies", description: "[PLACEHOLDER] Student-led clubs and interest groups." },

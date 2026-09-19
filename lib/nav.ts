@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import type { IconName } from "@/types";
 import {
   Home,
   Info,
@@ -96,7 +97,7 @@ export const ROLES = [
   { label: "Teacher / Staff", href: "/academics", icon: "GraduationCap", question: "Academic resources & calendar" },
   { label: "Visitor", href: "/about", icon: "Info", question: "Learn about the school" },
   { label: "Government Officer", href: "/about/leadership", icon: "ShieldCheck", question: "Official records & verification" },
-] as const;
+] as const satisfies { label: string; href: string; icon: IconName; question: string }[];
 
 // ----------------------------------------------------------------------------
 // Homepage Quick Access — real services, not feature cards. Each answers
@@ -114,4 +115,4 @@ export const QUICK_ACCESS = [
   { label: "Gallery", href: "/gallery", icon: "Images" },
   { label: "Location & Map", href: "/contact#map", icon: "MapPin" },
   { label: "Contact School", href: "/contact", icon: "Phone" },
-] as const;
+] as const satisfies { label: string; href: string; icon: IconName }[];
