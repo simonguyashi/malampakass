@@ -1,0 +1,7 @@
+{
+  "crons": [
+    { "path": "/api/cron/necta", "schedule": "0 6 * * *" },
+    { "path": "/api/cron/lakezone", "schedule": "0 7 * * *" },
+    { "path": "/api/cron/tamisemi", "schedule": "0 8 * * *" }
+  ]
+}
